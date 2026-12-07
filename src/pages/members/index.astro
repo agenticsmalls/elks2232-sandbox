@@ -19,7 +19,7 @@ const breadcrumbs = [
       <span class="eyebrow">Members-Only Area &bull; Sandbox</span>
       <h1 id="main-content" tabindex="-1">Lodge #2232 Members Portal</h1>
       <p class="hero-lead">
-        Access the *Elkspeak* monthly newsletter archive, annual dues renewal links, printable dues &amp; charity voucher, and committee volunteer contacts.
+        Access the <em>Elkspeak</em> monthly newsletter archive, annual dues renewal links, printable dues &amp; charity voucher, and ways to get involved with Lodge #2232.
       </p>
     </div>
   </section>
@@ -70,7 +70,7 @@ const breadcrumbs = [
           </article>
 
           <article class="card">
-            <h2 class="card-title">*Elkspeak* Newsletter Archive</h2>
+            <h2 class="card-title"><em>Elkspeak</em> Newsletter Archive</h2>
             {newsletterArchive.map((issue) => (
               <div class="stack-sm">
                 <p><strong>{issue.issue}</strong></p>
@@ -82,16 +82,23 @@ const breadcrumbs = [
           </article>
         </div>
 
-        <div class="card-grid">
-          <article class="card">
-            <h3 class="card-title">Volunteer on a Committee</h3>
-            <p>Help with Charity Baskets, Senior Grab-n-Go, Dream Come True, Youth Hoop Shoot®, or Veterans events. Contact Secretary {lodgeConfig.contacts.secretaryName} or Exalted Ruler Shaina Barnard.</p>
-          </article>
-          <article class="card">
-            <h3 class="card-title">Marketing &amp; Anti-AI-Slop Kit</h3>
-            <p>Need to make a flyer for a lodge dinner, fundraiser, or funeral home? Use our print-ready templates instead of AI clip-art.</p>
-            <p><a class="btn btn--primary btn--sm" href="/brand-guide/">Open Brand &amp; Flyer Kit &rarr;</a></p>
-          </article>
+        <div class="stack-sm" style="margin-block-start: 1rem;">
+          <h2>Get Involved</h2>
+          <div class="card-grid">
+            <article class="card">
+              <h3 class="card-title">Volunteer on a Committee</h3>
+              <p>Help with Charity Baskets, Senior Grab-n-Go, Dream Come True, Youth Hoop Shoot&reg;, Veterans events, or Elks Riders. Contact Secretary {lodgeConfig.contacts.secretaryName} or Exalted Ruler Shaina Barnard.</p>
+            </article>
+            <article class="card">
+              <h3 class="card-title">Lodge Brand &amp; Marketing Kit</h3>
+              <p>Download official BPOE marks, follow our Anti-AI-Slop flyer guidelines, copy Facebook post templates, or print ready-to-use flyers for Lodge events.</p>
+              <p><a class="btn btn--primary btn--sm" href="/brand-guide/">Open Brand &amp; Flyer Kit &rarr;</a></p>
+            </article>
+            <article class="card">
+              <h3 class="card-title">Contribute to <em>Elkspeak</em></h3>
+              <p>Have committee updates, event recaps, or photos to share with the membership? Email them to <a href={`mailto:${lodgeConfig.contacts.newsletterEmail}`}>{lodgeConfig.contacts.newsletterEmail}</a>.</p>
+            </article>
+          </div>
         </div>
       </div>
     </div>
