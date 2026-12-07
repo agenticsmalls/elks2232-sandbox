@@ -1,0 +1,92 @@
+---
+import { lodgeConfig } from '../config/lodge';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/" aria-label="Weymouth-Braintree Elks Lodge 2232 Home">
+      <picture class="brand-emblem-wrap brand-logo--light">
+        <source srcset="/images/elks-usa-logo.webp" type="image/webp" />
+        <img
+          src="/images/elks-usa-logo.png"
+          alt="Elks USA"
+          width="720"
+          height="862"
+          class="brand-emblem"
+        />
+      </picture>
+      <picture class="brand-emblem-wrap brand-logo--dark">
+        <source srcset="/images/elks-usa-logo-white.webp" type="image/webp" />
+        <img
+          src="/images/elks-usa-logo-white.png"
+          alt="Elks USA"
+          width="500"
+          height="608"
+          class="brand-emblem"
+        />
+      </picture>
+      <span class="brand-descriptor">Weymouth-Braintree Lodge No. 2232</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {lodgeConfig.primaryNav.map((link) => (
+          <li>
+            <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--cta btn--sm" href="/hall-rentals/">
+        Rent Hall
+      </a>
+      <button
+        id="drawer-open"
+        type="button"
+        class="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="Drawer" id="mobile-drawer" aria-label="Mobile navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile menu">
+      <div class="Drawer-top">
+        <strong>Elks Lodge #2232</strong>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close navigation menu" autofocus>
+          Close
+        </button>
+      </div>
+      <ul class="Drawer-links">
+        <li><a href="/">Home</a></li>
+        {lodgeConfig.primaryNav.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+        <li><a href="/officers/">Officers &amp; Chairs</a></li>
+        <li><a href="/brand-guide/">Brand &amp; Flyer Kit</a></li>
+      </ul>
+      <div class="stack-sm">
+        <a class="btn btn--cta" href="/hall-rentals/">Rent Our 175-Seat Hall</a>
+        <a class="btn btn--secondary" href="/join/">Become an Elks Member</a>
+      </div>
+    </nav>
+  </div>
+</dialog>

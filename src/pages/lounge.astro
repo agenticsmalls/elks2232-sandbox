@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getEventsData, getPhotosByCategory } from '../lib/data';
+
+const { weeklyGames } = getEventsData();
+const loungePhotos = getPhotosByCategory('lounge');
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Members Lounge', url: `${lodgeConfig.url}/lounge/` },
+];
+---
+<BaseLayout
+  title="Downstairs Members Lounge, Kitchen & Games | Elks Lodge #2232"
+  description="130-seat Private Members Lounge with 2 shuffleboard tables, pool table, 2 dart boards, Thu-Sat kitchen, dance floor, live music, and weekly games."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Members &amp; Signed-In Guests</span>
+        <h1 id="main-content" tabindex="-1">
+          Downstairs Private Members Lounge
+        </h1>
+        <p class="hero-lead">
+          Seating approximately 130 guests with 2 shuffleboard tables, 1 pool table, 2 dart boards, a dance floor &amp; band space, and a Thursday–Saturday evening bar kitchen.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn--primary" href="/join/">Join to Access the Lounge</a>
+          <a class="btn btn--secondary" href="/members/">Members Portal &amp; Schedule</a>
+        </div>
+      </div>
+
+      <figure class="hero-photo-card">
+        <picture>
+          <source srcset={loungePhotos[0].webp} type="image/webp" />
+          <img
+            src={loungePhotos[0].jpg}
+            alt={loungePhotos[0].alt}
+            width={loungePhotos[0].width}
+            height={loungePhotos[0].height}
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption class="hero-photo-caption">
+          Members Lounge dance floor &amp; live band space at 788 Liberty Street.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="card stack-sm">
+        <h2 class="card-title">Lodge Hours &amp; Kitchen</h2>
+        <ul class="card-list">
+          {lodgeConfig.hours.map((h) => (
+            <li><strong>{h.days}:</strong> {h.time}</li>
+          ))}
+        </ul>
+        <p><strong>Members Kitchen:</strong> {lodgeConfig.kitchenHours}</p>
+        <p class="card-meta">
+          <strong>Guest Policy:</strong> Members bringing guests are responsible for them and must have guests sign the Lodge guest book at the lounge entryway.
+        </p>
+      </div>
+
+      <div class="stack-sm">
+        <h2>Weekly Games &amp; Entertainment</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Weekly games in the Members Lounge</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Time</th>
+                <th scope="col">Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              {weeklyGames.map((g) => (
+                <tr>
+                  <td><strong>{g.day}</strong></td>
+                  <td>{g.time}</td>
+                  <td>{g.title}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-header">
+        <h2>Members Lounge Gallery</h2>
+      </div>
+      <PhotoGallery photos={loungePhotos} />
+    </div>
+  </section>
+</BaseLayout>

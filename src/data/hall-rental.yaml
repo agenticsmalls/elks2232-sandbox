@@ -1,0 +1,59 @@
+# Function Hall Rental Details, Sample Sandbox Pricing, Bar/Catering Rules & Parking.
+# NOTE: Pricing tiers below are clearly labeled as sample sandbox packages for Heidi & Trustees to confirm.
+
+specs:
+  capacity: "Up to 175 seated guests"
+  accessibility: "Handicap accessible via indoor elevator from main entry"
+  location: "Upstairs Function Hall — 788 Liberty Street, Braintree, MA 02184"
+  parking: "On-site paved Lodge parking lot (approx. 90+ spaces; confirm exact count with Manager Heidi)"
+  eventsHosted:
+    - "Weddings & Receptions"
+    - "Bridal & Baby Showers"
+    - "Birthday & Anniversary Parties"
+    - "Bereavement Collations / Mercy Meals"
+    - "Family Gatherings & Graduations"
+    - "Corporate Meetings & Community Fundraisers"
+
+packages:
+  - name: "Standard Hall Rental (4–5 Hours)"
+    memberPrice: "$450 (Sample Member Rate)"
+    nonMemberPrice: "$750 (Sample Public Rate)"
+    badge: "Save $300 as an Elks Member"
+    includes:
+      - "Upstairs Function Hall for up to 175 seated guests"
+      - "Tables, chairs, setup & standard cleanup"
+      - "Dedicated bartender (bar service included; beverages billed per package)"
+      - "Elevator & handicap-accessible restrooms"
+
+  - name: "Bereavement Collation / Mercy Meal"
+    memberPrice: "$300 (Sample Member Rate)"
+    nonMemberPrice: "$500 (Sample Public Rate)"
+    badge: "Priority Short-Notice Scheduling"
+    includes:
+      - "Compassionate daytime scheduling with local South Shore funeral homes"
+      - "Step-free elevator access for elderly and mobility-impaired family members"
+      - "Flexible catering / coffee & refreshment setup"
+      - "Dedicated staff support so families can focus on honoring their loved one"
+
+  - name: "Full-Day Wedding or Gala Package"
+    memberPrice: "$650 (Sample Member Rate)"
+    nonMemberPrice: "$1,050 (Sample Public Rate)"
+    badge: "Best Value for Full-Day Events"
+    includes:
+      - "Extended decorating & vendor access window"
+      - "Upstairs Hall seating up to 175 with dance floor space"
+      - "Dedicated bar & bartender staffing"
+      - "Ask Heidi about joining Lodge #2232 to unlock Member pricing!"
+
+policies:
+  bar:
+    - "All alcohol must be served exclusively by Lodge #2232 licensed bartenders—no outside alcohol (BYOB) is permitted on Lodge property per Massachusetts liquor laws."
+    - "Cash bar, open bar tab, or champagne/toast packages can be arranged directly with Lodge Manager Heidi."
+    - "Bartender fee is typically included in standard rental packages (confirm holiday/extended-hour rates with Heidi)."
+  catering:
+    - "Outside licensed caterers and family-prepared buffet trays are welcome—ask Heidi for kitchen/warming-area access details."
+    - "No confetti, glitter, or wall-damaging tape/nails; freestanding centerpieces and balloon arches are welcome."
+  parkingAndAccess:
+    - "Conveniently located just off Route 3 / Route 37 at 788 Liberty Street, Braintree."
+    - "Full elevator access from the ground-level entrance directly to the Upstairs Function Hall."
+    - "All inquiries and tours must be scheduled directly with Manager Heidi at (781) 428-3915 or manager@Elks2232.org (not at the downstairs bar)."

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lodgeConfig } from '../config/lodge';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Join Lodge #2232', url: `${lodgeConfig.url}/join/` },
+];
+---
+<BaseLayout
+  title="Join Weymouth-Braintree Elks Lodge #2232 | Membership Benefits"
+  description="Become a member of Weymouth-Braintree Elks Lodge No. 2232. Enjoy Members Lounge access, discounted Upstairs Hall rental rates, and local veterans & community service."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">Community &bull; Friendship &bull; Charity</span>
+      <h1 id="main-content" tabindex="-1">
+        Become a Member of Lodge No. 2232
+      </h1>
+      <p class="hero-lead">
+        Whether you want to give back to local veterans and families, join the Elks Riders, enjoy our Members Lounge, or unlock discounted Member rates on our 175-seat Function Hall—we'd love to welcome you.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href={lodgeConfig.externalLinks.joinElks} target="_blank" rel="noopener noreferrer">
+          Start Application at Elks.org &rarr;
+        </a>
+        <a class="btn btn--cta" href="/hall-rentals/">
+          See Member Hall Rental Savings
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <article class="card">
+        <h2 class="card-title">Why Members Love Lodge #2232</h2>
+        <ul class="card-list">
+          <li><strong>Discounted Function Hall Rentals:</strong> Save hundreds on our 175-seat Upstairs Hall for weddings, showers, birthdays, and family milestones.</li>
+          <li><strong>Private Members Lounge:</strong> 130-seat lounge, shuffleboard, pool, darts, Thu–Sat kitchen, live bands, and Queen of Hearts.</li>
+          <li><strong>Meaningful Service:</strong> Volunteer with Dream Come True, Charity Baskets, Veterans Services, Hoop Shoot®, and Elks Riders.</li>
+          <li><strong>Nationwide Lodge Privileges:</strong> Your Elks membership card welcomes you at ~1,800+ Elks Lodges across the country.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Eligibility, Dues &amp; Meetings</h2>
+        <ul class="card-list">
+          <li><strong>Eligibility:</strong> U.S. citizens 21+ who believe in God and support BPOE values of charity, justice, brotherly love, and fidelity.</li>
+          <li><strong>Annual Dues ({lodgeConfig.dues.lodgeYear}):</strong> Regular Member {lodgeConfig.dues.regular} &bull; Life Member {lodgeConfig.dues.life}.</li>
+          <li><strong>Lodge Meetings:</strong> {lodgeConfig.meetings}.</li>
+          <li><strong>Need a Sponsor?</strong> Call {lodgeConfig.contacts.officePhoneDisplay} or email Secretary {lodgeConfig.contacts.secretaryName} at <a href={`mailto:${lodgeConfig.contacts.secretaryEmail}`}>{lodgeConfig.contacts.secretaryEmail}</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getProgramsData } from '../lib/data';
+
+const { veteransPrograms } = getProgramsData();
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Veterans Services', url: `${lodgeConfig.url}/veterans/` },
+];
+---
+<BaseLayout
+  title="Supporting Local Veterans | Weymouth-Braintree Elks Lodge #2232"
+  description="As long as there are veterans, the Benevolent and Protective Order of Elks will never forget them. Explore Lodge 2232 veterans services, Hospitalized Veterans Fund, and volunteer opportunities."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">So Long As There Are Veterans&hellip;</span>
+      <h1 id="main-content" tabindex="-1">
+        Serving &amp; Honoring South Shore Veterans
+      </h1>
+      <p class="hero-lead">
+        Honoring those who served is one of the founding pillars of Elkdom. Weymouth-Braintree Lodge No. 2232 supports hospitalized veterans, local military families, and national Elks Veterans Service programs year-round.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="/join/">Join &amp; Volunteer With Us</a>
+        <a class="btn btn--cta" href="/members/dues-voucher/">Support Hospitalized Veterans Fund</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card-grid">
+      {veteransPrograms.map((prog) => (
+        <article class="card">
+          <h2 class="card-title">{prog.title}</h2>
+          <p>{prog.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

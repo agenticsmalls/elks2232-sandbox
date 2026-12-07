@@ -1,0 +1,58 @@
+---
+import PrintLayout from '../../layouts/PrintLayout.astro';
+import { lodgeConfig } from '../../config/lodge';
+import { getPhotoManifest } from '../../lib/data';
+
+const photos = getPhotoManifest();
+const loungePhoto = photos['lounge-dance'];
+---
+<PrintLayout title="Lodge Entertainment & Games Flyer | Weymouth-Braintree Elks #2232">
+  <div style="border-top: 8px solid #1C3F94; padding-top: 1.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <img src="/images/elks-usa-logo.png" alt="Elks USA Logo" width="720" height="862" style="height: 68px; width: auto; padding: 6px;" />
+        <div>
+          <div style="font-family: Helvetica, Arial, sans-serif; font-style: italic; font-weight: 500; font-size: 1.15rem; color: #1C3F94;">Weymouth-Braintree Lodge No. 2232</div>
+          <div style="font-size: 0.85rem; color: #3D4B66;">788 Liberty Street, Braintree, MA 02184</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="background: #1C3F94; color: #FFFFFF; padding: 0.4rem 0.9rem; border-radius: 999px; font-weight: 800; font-size: 0.82rem;">
+          MEMBERS &amp; SIGNED-IN GUESTS
+        </span>
+        <img src="/images/elks-11oclock-emblem.png" alt="BPOE 11 O'Clock Emblem" width="720" height="720" style="height: 68px; width: 68px; padding: 6px;" />
+      </div>
+    </div>
+
+    <h1 style="font-size: 2.15rem; line-height: 1.15; margin-bottom: 0.5rem;">
+      Live Music &amp; Weekly Games at the Lounge
+    </h1>
+    <p style="font-size: 1.1rem; font-weight: 700; color: #C42419; margin-bottom: 1rem;">
+      [Event / Band Name] &bull; [Date] &bull; Doors [Time] &bull; [Cover / No Cover]
+    </p>
+
+    <img
+      src={loungePhoto.jpg}
+      alt={loungePhoto.alt}
+      width={loungePhoto.width}
+      height={loungePhoto.height}
+      style="width: 100%; max-height: 270px; object-fit: cover; border-radius: 10px; border: 1px solid #D5DCEB; margin-bottom: 1.25rem;"
+    />
+
+    <div style="background: #EFF3FA; padding: 1.1rem 1.35rem; border-radius: 8px; margin-bottom: 1rem;">
+      <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Weekly Members Lounge Schedule</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; font-size: 0.95rem;">
+        <div><strong>Wednesdays 7:00 PM:</strong> Poor Man's Polka</div>
+        <div><strong>Thursdays 6:30 PM:</strong> Shuffleboard &amp; Ladies Darts</div>
+        <div><strong>Fridays 7:00 PM:</strong> The Queen of Hearts</div>
+        <div><strong>Saturdays 7–10 PM:</strong> Live Entertainment</div>
+        <div><strong>Sundays 12:30 PM:</strong> Texas Hold 'Em</div>
+        <div><strong>Thu–Sat Evenings:</strong> Members Kitchen Open</div>
+      </div>
+    </div>
+
+    <p style="font-size: 0.9rem; color: #3D4B66; text-align: center;">
+      {lodgeConfig.address.full} &bull; Office: {lodgeConfig.contacts.officePhoneDisplay} &bull; Guests must be signed in by a Member in good standing.
+    </p>
+  </div>
+</PrintLayout>

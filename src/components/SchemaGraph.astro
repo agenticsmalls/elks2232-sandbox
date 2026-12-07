@@ -1,0 +1,108 @@
+---
+import { lodgeConfig } from '../config/lodge';
+import { getProgramsData, type FaqItem } from '../lib/data';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  faqs?: FaqItem[];
+  breadcrumbs?: BreadcrumbItem[];
+  includeVenueSchema?: boolean;
+}
+
+const { title, description, canonicalUrl, faqs = [], breadcrumbs = [], includeVenueSchema = false } = Astro.props;
+const { communitiesServed } = getProgramsData();
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${lodgeConfig.url}/#organization`,
+    name: lodgeConfig.name,
+    url: lodgeConfig.url,
+    logo: `${lodgeConfig.url}/images/elks-usa-logo.png`,
+    image: `${lodgeConfig.url}/og-card.png`,
+    foundingDate: '1961-06-25',
+    telephone: '+1-781-337-8878',
+    email: lodgeConfig.contacts.secretaryEmail,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: lodgeConfig.address.street,
+      addressLocality: lodgeConfig.address.city,
+      addressRegion: lodgeConfig.address.state,
+      postalCode: lodgeConfig.address.zip,
+      addressCountry: 'US',
+    },
+    sameAs: [lodgeConfig.externalLinks.facebook, lodgeConfig.externalLinks.elksOrgHome],
+    areaServed: communitiesServed.map((town) => ({
+      '@type': 'City',
+      name: `${town}, MA`,
+    })),
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${lodgeConfig.url}/#organization` },
+  },
+];
+
+if (includeVenueSchema) {
+  graph.push({
+    '@type': 'EventVenue',
+    '@id': `${lodgeConfig.url}/hall-rentals/#venue`,
+    name: 'Weymouth-Braintree Elks Lodge #2232 Upstairs Function Hall',
+    description:
+      'Handicap-accessible upstairs rental hall seating up to 175 guests with elevator access, dedicated bar service, and on-site parking for weddings, showers, corporate events, and bereavement collations.',
+    maximumAttendeeCapacity: 175,
+    telephone: '+1-781-428-3915',
+    email: lodgeConfig.contacts.managerEmail,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: lodgeConfig.address.street,
+      addressLocality: lodgeConfig.address.city,
+      addressRegion: lodgeConfig.address.state,
+      postalCode: lodgeConfig.address.zip,
+      addressCountry: 'US',
+    },
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: 'Elevator & Handicap Accessible', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'On-Site Parking', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Full Licensed Bar Service', value: true },
+    ],
+  });
+}
+
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<script type="application/ld+json" set:html={jsonLd} />

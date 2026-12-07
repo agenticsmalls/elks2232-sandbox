@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getOfficersData } from '../lib/data';
+
+const { officers, trustees, committees } = getOfficersData();
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Officers & Chairs', url: `${lodgeConfig.url}/officers/` },
+];
+---
+<BaseLayout
+  title="2026–2027 Officers & Committee Chairs | Weymouth-Braintree Elks #2232"
+  description="Official 2026–2027 Lodge Officers, Board of Trustees, and Committee Chairs for Weymouth-Braintree Elks Lodge No. 2232."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">Lodge Leadership</span>
+      <h1 id="main-content" tabindex="-1">Officers, Trustees &amp; Committee Chairs</h1>
+      <p class="hero-lead">
+        2026–2027 leadership roster for Weymouth-Braintree Lodge No. 2232.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="stack-sm">
+        <h2>Lodge Officers</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">2026–2027 Lodge Officers</caption>
+            <thead><tr><th scope="col">Office</th><th scope="col">Officer</th></tr></thead>
+            <tbody>
+              {officers.map((o) => (
+                <tr><td><strong>{o.role}</strong></td><td>{o.name}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stack-md">
+        <div class="stack-sm">
+          <h2>Board of Trustees</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Board of Trustees</caption>
+              <thead><tr><th scope="col">Term</th><th scope="col">Trustee</th></tr></thead>
+              <tbody>
+                {trustees.map((t) => (
+                  <tr><td><strong>{t.term}</strong></td><td>{t.name}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <h2>Key Committee Chairs</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Committee Chairs</caption>
+              <thead><tr><th scope="col">Committee</th><th scope="col">Chair / Contact</th></tr></thead>
+              <tbody>
+                {committees.map((c) => (
+                  <tr><td><strong>{c.committee}</strong></td><td>{c.chair}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container two-col">
+      <article class="card">
+        <h2 class="card-title">Desk of the Secretary</h2>
+        <p><strong>{lodgeConfig.contacts.secretaryName}</strong></p>
+        <p>Available: {lodgeConfig.contacts.secretaryHours}.</p>
+        <p>Email: <a href={`mailto:${lodgeConfig.contacts.secretaryEmail}`}>{lodgeConfig.contacts.secretaryEmail}</a> &bull; Office: <a href={lodgeConfig.contacts.officePhoneHref}>{lodgeConfig.contacts.officePhoneDisplay}</a></p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">Lodge &amp; Hall Manager</h2>
+        <p><strong>{lodgeConfig.contacts.managerName}</strong></p>
+        <p>For hall dates, pricing, and tours, please call or email Heidi directly—manager business is not conducted behind the bar.</p>
+        <p>Office: <a href={lodgeConfig.contacts.managerPhoneHref}>{lodgeConfig.contacts.managerPhoneDisplay}</a> &bull; Email: <a href={`mailto:${lodgeConfig.contacts.managerEmail}`}>{lodgeConfig.contacts.managerEmail}</a></p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

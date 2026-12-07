@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getPhotoManifest, getEventsData, getFaqs } from '../lib/data';
+
+const photos = getPhotoManifest();
+const heroPhoto = photos['hall-wedding-4'];
+const { upcomingEvents, weeklyGames } = getEventsData();
+const faqs = getFaqs();
+---
+<BaseLayout
+  title="Weymouth-Braintree Elks Lodge #2232 | Function Hall, Veterans & South Shore Charity"
+  description="Official sandbox redesign for Weymouth-Braintree Elks Lodge No. 2232 (788 Liberty St, Braintree, MA). Rent our 175-seat elevator-accessible hall, support veterans & local families, or join our lodge."
+  faqs={faqs}
+  includeVenueSchema={true}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-lodge-lockup">
+            <picture class="emblem-clearspace">
+              <source srcset="/images/elks-11oclock-emblem.webp" type="image/webp" />
+              <img
+                src="/images/elks-11oclock-emblem.png"
+                alt="Official BPOE Eleven O'Clock Emblem"
+                width="720"
+                height="720"
+                class="hero-emblem-clock"
+              />
+            </picture>
+            <div>
+              <span class="eyebrow">Instituted {lodgeConfig.instituted} &bull; Braintree, MA</span>
+              <p class="hero-lodge-descriptor">Weymouth-Braintree Lodge No. 2232</p>
+            </div>
+          </div>
+          <h1 id="main-content" tabindex="-1">
+            Community, Veterans Service &amp; South Shore Celebrations
+          </h1>
+          <p class="hero-lead">
+            Welcome to Weymouth-Braintree Elks Lodge No. 2232. From our remodeled 175-seat Upstairs Function Hall to our Dream Come True Fund, Elks Riders, and Veterans programs—we bring neighbors together to serve the South Shore.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn--cta" href="/hall-rentals/">
+              Rent Our 175-Seat Hall
+            </a>
+            <a class="btn btn--primary" href="/join/">
+              Join Lodge #2232
+            </a>
+            <a class="btn btn--secondary" href="/dream-come-true/">
+              Dream Come True Fund
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-photo-card">
+          <picture>
+            <source srcset={heroPhoto.webp} type="image/webp" />
+            <img
+              src={heroPhoto.jpg}
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption class="hero-photo-caption">
+            Upstairs Rental Hall (175 seats, elevator accessible) &mdash; 788 Liberty Street, Braintree, MA
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="facts-bar" aria-label="Lodge quick facts">
+        <div class="facts-item">
+          <strong>Lodge Address</strong>
+          <span>{lodgeConfig.address.full}</span>
+        </div>
+        <div class="facts-item">
+          <strong>Function Hall Rentals</strong>
+          <a href={lodgeConfig.contacts.managerPhoneHref}>Heidi: {lodgeConfig.contacts.managerPhoneDisplay}</a>
+        </div>
+        <div class="facts-item">
+          <strong>Lodge Hours</strong>
+          <span>Wed–Fri 3–11 PM &bull; Sat 3 PM–Close &bull; Sun 12–7 PM</span>
+        </div>
+        <div class="facts-item">
+          <strong>Lodge Meetings</strong>
+          <span>1st &amp; 3rd Tuesdays at 7:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="groups-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Explore Lodge #2232</span>
+        <h2 id="groups-heading">Active Groups, Hall Rentals &amp; Community Impact</h2>
+        <p>Every group at Lodge #2232 has a dedicated home—find what you need or get involved today.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge">Public &amp; Member Rentals</span>
+          <h3 class="card-title">Upstairs Function Hall</h3>
+          <p>Seating for 175, full elevator access, parking, and discounted Member rates for weddings, showers, birthdays, and bereavement collations.</p>
+          <p><a class="btn btn--cta btn--sm" href="/hall-rentals/">Pricing &amp; Availability &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Charitable Relief</span>
+          <h3 class="card-title">Dream Come True Fund</h3>
+          <p>Financial assistance for residents in 10 South Shore towns coping with chronic illness, disability, or serious injury.</p>
+          <p><a class="btn btn--primary btn--sm" href="/dream-come-true/">Apply or Donate &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Honoring Service</span>
+          <h3 class="card-title">Veterans Services</h3>
+          <p>Supporting hospitalized veterans, ENVSC outreach, Flag Day, Memorial Sunday, and fellowship for local veterans.</p>
+          <p><a class="btn btn--secondary btn--sm" href="/veterans/">Veterans Programs &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">3rd Wed • 6 PM</span>
+          <h3 class="card-title">Elks Riders #2232</h3>
+          <p>Dedicated members uniting Elkdom and motorcycling for charity rides, Toy Drives, and community breakfasts.</p>
+          <p><a class="btn btn--secondary btn--sm" href="/elks-riders/">Meet the Riders &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">South Shore Impact</span>
+          <h3 class="card-title">Community, Seniors &amp; Youth</h3>
+          <p>70 Holiday Charity Baskets, Senior Grab-n-Go, Scholarships, Hoop Shoot®, Free Narcan Training, and Wonderfund Toy Drive.</p>
+          <p><a class="btn btn--secondary btn--sm" href="/community/">See Community Work &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Members &amp; Guests</span>
+          <h3 class="card-title">Members Lounge &amp; Kitchen</h3>
+          <p>130-seat lounge with 2 shuffleboard tables, pool, darts, Thu–Sat kitchen, Queen of Hearts, and Saturday live bands.</p>
+          <p><a class="btn btn--secondary btn--sm" href="/lounge/">Lounge &amp; Weekly Games &rarr;</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" aria-labelledby="happenings-heading">
+    <div class="container two-col">
+      <div class="stack-md">
+        <div>
+          <span class="eyebrow">Calendar Highlights</span>
+          <h2 id="happenings-heading">Upcoming Lodge Events</h2>
+        </div>
+        {upcomingEvents.map((ev) => (
+          <article class="card">
+            <span class="card-meta">{ev.dateDisplay} &bull; {ev.time} &bull; {ev.audience}</span>
+            <h3 class="card-title">{ev.title}</h3>
+            <p>{ev.description}</p>
+          </article>
+        ))}
+        <div class="hero-ctas">
+          <a class="btn btn--primary btn--sm" href={lodgeConfig.externalLinks.facebook} target="_blank" rel="noopener noreferrer">
+            Follow Live Updates on Facebook &rarr;
+          </a>
+          <a class="btn btn--secondary btn--sm" href={lodgeConfig.externalLinks.elksOrgHome} target="_blank" rel="noopener noreferrer">
+            Elks.org Lodge Profile &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="stack-md">
+        <div>
+          <span class="eyebrow">Every Week at 788 Liberty St</span>
+          <h2>Weekly Lounge Fun &amp; Games</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Weekly schedule in the Members Lounge</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Time</th>
+                <th scope="col">Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              {weeklyGames.map((g) => (
+                <tr>
+                  <td><strong>{g.day}</strong></td>
+                  <td>{g.time}</td>
+                  <td>{g.title}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="notice-box stack-sm">
+          <h3>Members-Only Portal &amp; Side Brand Kit</h3>
+          <p>Access the *Elkspeak* newsletter archive, printable 2026–2027 dues voucher, or our Anti-AI-Slop flyer templates.</p>
+          <div class="hero-ctas" style="margin-block-start: 0.25rem;">
+            <a class="btn btn--primary btn--sm" href="/members/">Open Members Portal</a>
+            <a class="btn btn--secondary btn--sm" href="/brand-guide/">Brand &amp; Flyer Kit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion />
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getPhotoManifest } from '../lib/data';
+
+const photos = getPhotoManifest();
+const ridersPhotos = [photos['riders-ellie-ride'], photos['lounge-riders-wall']];
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Elks Riders #2232', url: `${lodgeConfig.url}/elks-riders/` },
+];
+---
+<BaseLayout
+  title="Weymouth-Braintree Elks Riders 2232 Association | Braintree, MA"
+  description="Dedicated Elks members uniting Elkdom and motorcycling to support local charities, Toy Drives, and Ellie Fund rides. Meets 3rd Wednesday at 6 PM."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">3rd Wednesday at 6:00 PM &bull; Card Room</span>
+        <h1 id="main-content" tabindex="-1">
+          Weymouth-Braintree Elk Riders 2232 Association
+        </h1>
+        <p class="hero-lead">
+          The Elks Riders are a group of dedicated members who combine their passions for Elkdom and motorcycling—supporting local charities, veterans, cancer care rides, and like-minded Elks Riders groups nationwide.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn--primary" href={`mailto:${lodgeConfig.contacts.ridersEmail}?subject=Elks%20Riders%202232%20Information`}>
+            Email {lodgeConfig.contacts.ridersEmail}
+          </a>
+          <a class="btn btn--secondary" href="/join/">
+            Not an Elk Yet? Join Lodge #2232
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-photo-card">
+        <picture>
+          <source srcset={photos['riders-ellie-ride'].webp} type="image/webp" />
+          <img
+            src={photos['riders-ellie-ride'].jpg}
+            alt={photos['riders-ellie-ride'].alt}
+            width={photos['riders-ellie-ride'].width}
+            height={photos['riders-ellie-ride'].height}
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption class="hero-photo-caption">
+          Weymouth-Braintree Elks Riders 2232 on the road supporting local charity rides.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <article class="card">
+        <h2 class="card-title">Meetings &amp; Leadership</h2>
+        <p>
+          <strong>When:</strong> 3rd Wednesday of every month at 6:00 PM<br />
+          <strong>Where:</strong> Members Lounge Card Room (788 Liberty Street, Braintree)<br />
+          <strong>Who Can Attend:</strong> Open to any Elk in good standing
+        </p>
+        <p>
+          <strong>Contact:</strong> {lodgeConfig.contacts.ridersChair}<br />
+          <strong>Email:</strong> <a href={`mailto:${lodgeConfig.contacts.ridersEmail}`}>{lodgeConfig.contacts.ridersEmail}</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Annual Rides &amp; Community Drives</h2>
+        <ul class="card-list">
+          <li><strong>Toy Drive &amp; Breakfast / Raffle:</strong> Public holiday breakfast &amp; unwrapped toy drive supporting local children.</li>
+          <li><strong>Charity Runs (Ellie Fund &amp; Local Causes):</strong> Organized group rides raising funds for South Shore families and veterans.</li>
+          <li><strong>Nationwide Brotherhood:</strong> Partnering with Elks Riders chapters across Massachusetts and the U.S.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-header">
+        <h2>Riders Gallery</h2>
+      </div>
+      <PhotoGallery photos={ridersPhotos} />
+    </div>
+  </section>
+</BaseLayout>

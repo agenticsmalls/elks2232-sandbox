@@ -1,0 +1,27 @@
+---
+import type { PhotoEntry } from '../lib/data';
+
+interface Props {
+  photos: PhotoEntry[];
+  eagerFirst?: boolean;
+}
+
+const { photos, eagerFirst = false } = Astro.props;
+---
+<div class="gallery-grid">
+  {photos.map((photo, index) => (
+    <figure class="gallery-item">
+      <picture>
+        <source srcset={photo.webp} type="image/webp" />
+        <img
+          src={photo.jpg}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading={eagerFirst && index === 0 ? 'eager' : 'lazy'}
+        />
+      </picture>
+      <figcaption>{photo.alt}</figcaption>
+    </figure>
+  ))}
+</div>

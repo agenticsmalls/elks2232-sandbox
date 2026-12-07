@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { lodgeConfig } from '../../config/lodge';
+
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Brand & Flyer Kit', url: `${lodgeConfig.url}/brand-guide/` },
+];
+---
+<BaseLayout
+  title="Lodge #2232 Brand & Anti-AI-Slop Marketing Playbook | Elks 2232"
+  description="Practical BPOE-compliant marketing guide and print-ready flyer templates for Weymouth-Braintree Elks Lodge No. 2232 committees—replacing AI clipart with clean, trusted Lodge branding."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">Committee Marketing Resource</span>
+      <h1 id="main-content" tabindex="-1">
+        Lodge #2232 Brand &amp; &ldquo;Anti-AI-Slop&rdquo; Playbook
+      </h1>
+      <p class="hero-lead">
+        Our Facebook page and newsletter work hard—but AI-generated cartoons, busy grayscale collage flyers, and mismatched fonts hurt credibility with families, funeral homes, and sponsors. Use these simple rules and print-ready templates to keep every flyer aligned with our new website and BPOE 2025 guidelines.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Print &amp; PDF Templates</span>
+        <h2>4 Ready-to-Print Flyers (Click &rarr; Print / Save as PDF)</h2>
+        <p>Every template uses real Lodge #2232 photography, official BPOE colors, and clean readable type—zero AI clip-art.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge">For Local Funeral Homes</span>
+          <h3 class="card-title">Bereavement &amp; Mercy Meal Flyer</h3>
+          <p>Dignified, serene 1-page handout for South Shore funeral directors &amp; families highlighting our 175-seat elevator-accessible hall and Manager Heidi's direct contact.</p>
+          <p><a class="btn btn--primary btn--sm" href="/brand-guide/flyer-bereavement/">Open Printable Flyer &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Weddings, Showers, Parties</span>
+          <h3 class="card-title">Function Hall Rental Flyer</h3>
+          <p>Showcases real wedding hall photos, 175 capacity, elevator access, and Member vs. Non-Member savings.</p>
+          <p><a class="btn btn--primary btn--sm" href="/brand-guide/flyer-hall-rental/">Open Printable Flyer &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Public Fundraisers</span>
+          <h3 class="card-title">Elks Riders / Public Fundraiser Flyer</h3>
+          <p>Clean remake of the Riders Toy Drive &amp; Breakfast flyer—high-contrast, scannable date/price/location hierarchy.</p>
+          <p><a class="btn btn--secondary btn--sm" href="/brand-guide/flyer-fundraiser/">Open Printable Flyer &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Lounge &amp; Entertainment</span>
+          <h3 class="card-title">Lodge Music &amp; Games Flyer</h3>
+          <p>Clean template for Saturday Live Bands, New Year's Eve, Queen of Hearts, and weekly Lounge nights.</p>
+          <p><a class="btn btn--secondary btn--sm" href="/brand-guide/flyer-lounge-night/">Open Printable Flyer &rarr;</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="official-marks-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Extracted Directly From BPOE 2025 PDF</span>
+        <h2 id="official-marks-heading">Official BPOE Brand Marks for Committee Use</h2>
+        <p>Download the exact high-resolution transparent PNGs extracted from the 2025 BPOE Trademark Usage &amp; Brand Guidelines. Keep <code>0.2x</code> clear space and never box, outline, or add drop shadows.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card" style="align-items: center; text-align: center;">
+          <img src="/images/elks-usa-logo.png" alt="Official Two-Color Elks USA Logo" width="720" height="862" style="height: 110px; width: auto; padding: 14px;" />
+          <h3 class="card-title">Elks USA Logo&reg; (Two-Color)</h3>
+          <p class="card-meta">For light/white backgrounds (#1C3F94 &amp; #EF4135)</p>
+          <p><a class="btn btn--secondary btn--sm" href="/images/elks-usa-logo.png" download>Download PNG</a></p>
+        </article>
+
+        <article class="card" style="align-items: center; text-align: center;">
+          <div style="background: #1C3F94; border-radius: 10px; padding: 14px; display: inline-flex;">
+            <img src="/images/elks-usa-logo-white.png" alt="Official Reversed White Elks USA Logo" width="500" height="608" style="height: 110px; width: auto;" />
+          </div>
+          <h3 class="card-title">Elks USA Logo&reg; (Reversed White)</h3>
+          <p class="card-meta">For solid Elks Blue or dark backgrounds</p>
+          <p><a class="btn btn--secondary btn--sm" href="/images/elks-usa-logo-white.png" download>Download PNG</a></p>
+        </article>
+
+        <article class="card" style="align-items: center; text-align: center;">
+          <img src="/images/elks-11oclock-emblem.png" alt="Official BPOE 11 O'Clock Emblem" width="720" height="720" style="height: 110px; width: 110px; padding: 14px;" />
+          <h3 class="card-title">11 O'Clock Emblem&reg;</h3>
+          <p class="card-meta">Full-color only (never reverse out; keep clock face white)</p>
+          <p><a class="btn btn--secondary btn--sm" href="/images/elks-11oclock-emblem.png" download>Download PNG</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container two-col">
+      <article class="card">
+        <h2 class="card-title">The 5 Anti-AI-Slop Rules</h2>
+        <ul class="card-list">
+          <li><strong>1. Use Real Lodge Photos—Never AI Cartoons:</strong> Real photos of our remodeled Upstairs Hall, Lounge, and volunteers build instant trust. Never use AI-generated squirrels, warped faces, or fake motorcycles.</li>
+          <li><strong>2. Stick to 2 Colors + White:</strong> Official <strong>Elks Blue (<code>#1C3F94</code>)</strong>, <strong>Elks Red (<code>#EF4135</code>)</strong>, and crisp white/slate backgrounds.</li>
+          <li><strong>3. Maximum 2 Fonts Per Flyer:</strong> Clean sans-serif (Arial/Helvetica/System Sans) bold for headlines, regular for body. Never mix 5 novelty/script/grunge fonts on one page.</li>
+          <li><strong>4. Clear 4-Item Hierarchy:</strong> Every flyer answers 4 questions in 3 seconds: <em>What is it? When is it? Where is it (788 Liberty St, Braintree)? Who is it open to (Public vs. Members &amp; Guests)?</em></li>
+          <li><strong>5. Respect BPOE Trademarks:</strong> Keep <code>0.2x</code> clear space around official Elks emblems, never add drop shadows or boxes around them, and never use Elks marks to endorse outside businesses.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Copy-Paste Facebook Post Template</h2>
+        <p>When posting flyers to Facebook, pair the image with clean text so search &amp; screen readers can read it:</p>
+        <pre style="background: var(--surface-subtle); padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap;">[EVENT TITLE] — [OPEN TO PUBLIC or MEMBERS &amp; SIGNED GUESTS]
+📅 [Day, Date] | ⏰ [Start–End Time]
+📍 Weymouth-Braintree Elks Lodge #2232, 788 Liberty St, Braintree, MA
+
+[1–2 sentences explaining what it is and who it benefits.]
+
+📞 Questions / Rentals: (781) 428-3915 | Details: https://elks2232.org/
+#BPOElksUSA #ElksDo #BraintreeMA #WeymouthMA</pre>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

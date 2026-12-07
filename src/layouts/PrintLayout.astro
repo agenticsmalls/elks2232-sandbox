@@ -1,0 +1,32 @@
+---
+import '../styles/main.css';
+
+interface Props {
+  title: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { title, backHref = '/brand-guide/', backLabel = 'Back to Brand & Flyer Kit' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <div class="print-toolbar">
+    <a class="btn btn--secondary btn--sm" href={backHref}>&larr; {backLabel}</a>
+    <strong>Print-Ready 8.5&times;11&Prime; Sheet</strong>
+    <button type="button" class="btn btn--cta btn--sm" onclick="window.print()">
+      Print / Save as PDF
+    </button>
+  </div>
+  <main class="print-sheet">
+    <slot />
+  </main>
+</body>
+</html>

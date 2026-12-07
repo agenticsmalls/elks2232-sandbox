@@ -1,0 +1,125 @@
+---
+import { lodgeConfig } from '../config/lodge';
+import { getHallCalendarData } from '../lib/data';
+
+const { googleCalendarEmbedUrl, months } = getHallCalendarData();
+const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const hasGoogleCal = Boolean(googleCalendarEmbedUrl && googleCalendarEmbedUrl.trim().length > 0);
+
+function getSeasonKey(monthIndex: number): 'winter' | 'standard' | 'peak' {
+  if ([1, 2, 3].includes(monthIndex)) return 'winter';
+  if ([5, 6, 12].includes(monthIndex)) return 'peak';
+  return 'standard';
+}
+---
+<div class="calendar-wrap">
+  <div class="calendar-toolbar">
+    <div>
+      <h3>Upstairs Function Hall Availability</h3>
+      <p class="card-meta">Click any green <strong>Open</strong> date to calculate dynamic pricing &amp; inquire with Manager Heidi.</p>
+    </div>
+
+    {!hasGoogleCal && (
+      <div class="calendar-tabs" role="tablist" aria-label="Select month">
+        {months.map((m, idx) => (
+          <button
+            type="button"
+            class="cal-tab"
+            role="tab"
+            data-month-id={m.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {hasGoogleCal ? (
+    <iframe
+      src={googleCalendarEmbedUrl}
+      title="Weymouth-Braintree Elks 2232 Function Hall Availability Calendar"
+      class="zeffy-iframe"
+      loading="lazy"
+    />
+  ) : (
+    <>
+      <div class="calendar-legend" aria-label="Calendar status key" style="margin-block-end: 1rem;">
+        <span class="legend-chip legend-chip--available">Open (Click to Price &amp; Inquire)</span>
+        <span class="legend-chip legend-chip--reserved">Reserved</span>
+        <span class="legend-chip legend-chip--lodge">Lodge Event</span>
+      </div>
+
+      {months.map((month, idx) => {
+        const highlightMap = new Map(month.highlights.map((h) => [h.day, h]));
+        const blanks = Array.from({ length: month.startDayOffset });
+        const days = Array.from({ length: month.daysInMonth }, (_, i) => i + 1);
+        const seasonKey = getSeasonKey(month.monthIndex);
+
+        return (
+          <div
+            class="cal-month-panel"
+            data-month-panel={month.id}
+            hidden={idx !== 0}
+          >
+            <div class="calendar-grid" role="grid" aria-label={month.label}>
+              {weekdays.map((wd) => (
+                <div class="cal-weekday" role="columnheader">{wd}</div>
+              ))}
+              {blanks.map(() => (
+                <div class="cal-day" aria-hidden="true"></div>
+              ))}
+              {days.map((day) => {
+                const info = highlightMap.get(day);
+                const status = info?.status ?? 'available';
+                const dow = (month.startDayOffset + day - 1) % 7;
+                const dayTier = dow === 6 ? 'saturday' : dow === 0 || dow === 5 ? 'weekend' : 'weekday';
+                const tierHint = dayTier === 'saturday' ? 'Sat Prime' : dayTier === 'weekend' ? 'Fri/Sun' : 'Weekday';
+                const dateLabel = `${month.label.split(' ')[0]} ${day}, ${month.year}`;
+
+                if (status === 'available') {
+                  return (
+                    <button
+                      type="button"
+                      class="cal-day cal-day--available"
+                      data-date-label={dateLabel}
+                      data-day-tier={dayTier}
+                      data-season-tier={seasonKey}
+                    >
+                      <strong>{day}</strong>
+                      <span class="cal-day-status">Open<br />{tierHint}</span>
+                    </button>
+                  );
+                }
+
+                const statusText = status === 'reserved' ? 'Reserved' : 'Lodge Event';
+
+                return (
+                  <div class={`cal-day cal-day--${status}`}>
+                    <strong>{day}</strong>
+                    <span class="cal-day-status">{statusText}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+
+      <div id="cal-inquiry-box" class="cal-inquiry-box stack-sm" aria-live="polite" hidden>
+        <p>
+          <strong>Selected Date:</strong> <span id="cal-selected-date"></span> &mdash; tentatively open! Your dynamic estimate below has been updated for this date.
+        </p>
+        <div class="hero-ctas" style="margin-block-start: 0.5rem;">
+          <a id="cal-email-link" class="btn btn--primary btn--sm" href={`mailto:${lodgeConfig.contacts.managerEmail}`}>
+            Email Heidi About This Date &rarr;
+          </a>
+          <a class="btn btn--secondary btn--sm" href="#dynamic-pricing">
+            Jump to Price Estimate &darr;
+          </a>
+        </div>
+      </div>
+    </>
+  )}
+</div>

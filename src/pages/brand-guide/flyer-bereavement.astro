@@ -1,0 +1,75 @@
+---
+import PrintLayout from '../../layouts/PrintLayout.astro';
+import { lodgeConfig } from '../../config/lodge';
+import { getPhotoManifest } from '../../lib/data';
+
+const photos = getPhotoManifest();
+const hallPhoto = photos['hall-wedding-3'];
+---
+<PrintLayout title="Bereavement & Mercy Meal Hall Flyer | Weymouth-Braintree Elks #2232">
+  <div style="border-top: 8px solid #1C3F94; padding-top: 1.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <img src="/images/elks-usa-logo.png" alt="Elks USA Logo" width="720" height="862" style="height: 68px; width: auto; padding: 6px;" />
+        <div>
+          <div style="font-family: Helvetica, Arial, sans-serif; font-style: italic; font-weight: 500; font-size: 1.15rem; color: #1C3F94;">Weymouth-Braintree Lodge No. 2232</div>
+          <div style="font-size: 0.85rem; color: #3D4B66;">788 Liberty Street, Braintree, MA 02184</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="text-align: right; font-size: 0.85rem; color: #3D4B66;">
+          <strong>For South Shore Funeral Homes &amp; Families</strong>
+        </div>
+        <img src="/images/elks-11oclock-emblem.png" alt="BPOE 11 O'Clock Emblem" width="720" height="720" style="height: 68px; width: 68px; padding: 6px;" />
+      </div>
+    </div>
+
+    <h1 style="font-size: 2.1rem; line-height: 1.15; margin-bottom: 0.75rem;">
+      Bereavement Collations &amp; Mercy Meals
+    </h1>
+    <p style="font-size: 1.1rem; color: #3D4B66; margin-bottom: 1.25rem;">
+      A calm, private, and welcoming gathering space for family and friends following services—conveniently located near Braintree, Weymouth, Quincy, and Route 3.
+    </p>
+
+    <img
+      src={hallPhoto.jpg}
+      alt={hallPhoto.alt}
+      width={hallPhoto.width}
+      height={hallPhoto.height}
+      style="width: 100%; max-height: 290px; object-fit: cover; border-radius: 10px; border: 1px solid #D5DCEB; margin-bottom: 1.25rem;"
+    />
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+      <div style="background: #EFF3FA; padding: 1rem 1.25rem; border-radius: 8px;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Hall Features &amp; Accessibility</h2>
+        <ul style="padding-left: 1.15rem; display: grid; gap: 0.35rem; font-size: 0.95rem;">
+          <li><strong>Step-Free Indoor Elevator</strong> from main entry to the Upstairs Function Hall</li>
+          <li><strong>Seats up to 175 Guests</strong> comfortably with flexible table layouts</li>
+          <li><strong>Convenient On-Site Parking</strong> directly outside the Lodge</li>
+          <li><strong>Priority Daytime Scheduling</strong> for funeral collations</li>
+        </ul>
+      </div>
+
+      <div style="background: #F8F9FC; border: 1px solid #D5DCEB; padding: 1rem 1.25rem; border-radius: 8px;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Catering &amp; Bar Service</h2>
+        <ul style="padding-left: 1.15rem; display: grid; gap: 0.35rem; font-size: 0.95rem;">
+          <li>Outside licensed caterers &amp; family trays welcome</li>
+          <li>Dedicated Lodge bartender (cash or host bar options)</li>
+          <li>Member &amp; Non-Member packages available</li>
+          <li>Setup and cleanup handled so your family can rest</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background: #1C3F94; color: #FFFFFF; padding: 1.15rem 1.5rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: #DCE5F7;">Direct Scheduling &amp; Availability</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF;">Call Lodge Manager {lodgeConfig.contacts.managerName}: {lodgeConfig.contacts.managerPhoneDisplay}</div>
+      </div>
+      <div style="text-align: right; font-size: 0.95rem; color: #FFFFFF;">
+        Email: <strong>{lodgeConfig.contacts.managerEmail}</strong><br />
+        elks2232.org/hall-rentals/
+      </div>
+    </div>
+  </div>
+</PrintLayout>

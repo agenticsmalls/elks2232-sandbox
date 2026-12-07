@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import HallCalendar from '../components/HallCalendar.astro';
+import DynamicPricingCalculator from '../components/DynamicPricingCalculator.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getHallRentalData, getPhotosByCategory } from '../lib/data';
+
+const { specs, packages, policies } = getHallRentalData();
+const hallPhotos = getPhotosByCategory('hall');
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Function Hall Rentals', url: `${lodgeConfig.url}/hall-rentals/` },
+];
+---
+<BaseLayout
+  title="Function Hall Rentals (175 Seats, Elevator) | Weymouth-Braintree Elks #2232"
+  description="Rent the 175-seat handicap-accessible Upstairs Function Hall at Weymouth-Braintree Elks Lodge #2232 in Braintree, MA for weddings, showers, birthdays, corporate events, and bereavement collations. Member discounts available."
+  breadcrumbs={breadcrumbs}
+  includeVenueSchema={true}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Upstairs Rental Hall &bull; Braintree, MA</span>
+        <h1 id="main-content" tabindex="-1">
+          Your House Is Too Small? We Have a Hall!
+        </h1>
+        <p class="hero-lead">
+          Our remodeled Upstairs Function Hall seats up to <strong>175 guests</strong> with full indoor elevator access, on-site parking, and dedicated bar service—perfect for weddings, showers, birthdays, corporate events, and bereavement collations.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn--cta" href={lodgeConfig.contacts.managerPhoneHref}>
+            Call Heidi: {lodgeConfig.contacts.managerPhoneDisplay}
+          </a>
+          <a class="btn btn--primary" href={`mailto:${lodgeConfig.contacts.managerEmail}?subject=Function%20Hall%20Rental%20Inquiry`}>
+            Email {lodgeConfig.contacts.managerEmail}
+          </a>
+          <a class="btn btn--secondary" href="#availability">
+            Check Availability Calendar
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-photo-card">
+        <picture>
+          <source srcset={hallPhotos[0].webp} type="image/webp" />
+          <img
+            src={hallPhotos[0].jpg}
+            alt={hallPhotos[0].alt}
+            width={hallPhotos[0].width}
+            height={hallPhotos[0].height}
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption class="hero-photo-caption">
+          Real wedding reception setup in the Upstairs Function Hall at 788 Liberty Street.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Member &amp; Public Packages</span>
+        <h2 id="pricing-heading">Function Hall Rental Packages</h2>
+        <p>
+          <em>Sandbox Notice:</em> Sample package rates below illustrate our <strong>Member Discount Advantage</strong>—joining Lodge #2232 saves hundreds on your hall rental! Confirm final quotes directly with Manager Heidi.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        {packages.map((pkg) => (
+          <article class="card">
+            <span class="badge">{pkg.badge}</span>
+            <h3 class="card-title">{pkg.name}</h3>
+            <div class="price-compare">
+              <div>
+                <strong>Elks Member Rate</strong>
+                <span>{pkg.memberPrice}</span>
+              </div>
+              <div>
+                <strong>Non-Member Rate</strong>
+                <span>{pkg.nonMemberPrice}</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              {pkg.includes.map((inc) => (
+                <li>{inc}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="notice-box stack-sm" style="margin-block-start: 1.5rem;">
+        <h3>Save Big by Becoming an Elks Member</h3>
+        <p>
+          Planning a wedding, milestone birthday, or shower? Many South Shore residents join Weymouth-Braintree Lodge #2232 to enjoy Member hall pricing, year-round Members Lounge access, and our charitable mission. <a href="/join/">Learn how to join Lodge #2232 &rarr;</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="availability" aria-labelledby="calendar-heading">
+    <div class="container stack-lg">
+      <div class="section-header">
+        <span class="eyebrow">Live Scheduling &amp; Instant Quotes</span>
+        <h2 id="calendar-heading">Hall Availability &amp; Dynamic Pricing</h2>
+        <p>Select any <strong>Open</strong> date below to see live Member vs. Non-Member pricing, then call or email Heidi to lock in your reservation.</p>
+      </div>
+      <HallCalendar />
+      <DynamicPricingCalculator />
+    </div>
+  </section>
+
+  <section class="section" id="bereavement" aria-labelledby="bereavement-heading">
+    <div class="container two-col">
+      <div class="stack-md">
+        <div>
+          <span class="eyebrow">Compassionate Support</span>
+          <h2 id="bereavement-heading">Bereavement Collations &amp; Mercy Meals</h2>
+        </div>
+        <p>
+          We partner with South Shore funeral homes and families to provide a calm, dignified, step-free gathering space following services. With indoor elevator access from the main entrance and nearby parking, elderly relatives and guests with mobility needs are comfortably accommodated.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn--primary" href={lodgeConfig.contacts.managerPhoneHref}>
+            Priority Scheduling: {lodgeConfig.contacts.managerPhoneDisplay}
+          </a>
+          <a class="btn btn--secondary" href="/brand-guide/flyer-bereavement/">
+            Print Funeral Home Flyer (PDF) &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <h3 class="card-title">Bar, Catering &amp; Parking Guidelines</h3>
+        <h4>Bar Service</h4>
+        <ul class="card-list">
+          {policies.bar.map((rule) => <li>{rule}</li>)}
+        </ul>
+        <h4>Catering &amp; Decorating</h4>
+        <ul class="card-list">
+          {policies.catering.map((rule) => <li>{rule}</li>)}
+        </ul>
+        <h4>Parking &amp; Manager Contact</h4>
+        <ul class="card-list">
+          {policies.parkingAndAccess.map((rule) => <li>{rule}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" aria-labelledby="hall-gallery-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Real Lodge Photos</span>
+        <h2 id="hall-gallery-heading">Inside the Upstairs Function Hall</h2>
+        <p>Photos directly from recent Lodge #2232 weddings, banquets, and community celebrations.</p>
+      </div>
+      <PhotoGallery photos={hallPhotos} />
+    </div>
+  </section>
+</BaseLayout>

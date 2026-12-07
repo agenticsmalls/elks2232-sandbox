@@ -1,0 +1,72 @@
+---
+import PrintLayout from '../../layouts/PrintLayout.astro';
+import { lodgeConfig } from '../../config/lodge';
+import { getPhotoManifest } from '../../lib/data';
+
+const photos = getPhotoManifest();
+const hallPhoto = photos['hall-wedding-1'];
+---
+<PrintLayout title="Function Hall Rental Flyer | Weymouth-Braintree Elks #2232">
+  <div style="border-top: 8px solid #EF4135; padding-top: 1.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <img src="/images/elks-usa-logo.png" alt="Elks USA Logo" width="720" height="862" style="height: 68px; width: auto; padding: 6px;" />
+        <div>
+          <div style="font-family: Helvetica, Arial, sans-serif; font-style: italic; font-weight: 500; font-size: 1.15rem; color: #1C3F94;">Weymouth-Braintree Lodge No. 2232</div>
+          <div style="font-size: 0.85rem; color: #3D4B66;">788 Liberty Street, Braintree, MA 02184</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="background: #1C3F94; color: #FFFFFF; padding: 0.4rem 0.9rem; border-radius: 999px; font-weight: 800; font-size: 0.82rem;">
+          OPEN TO THE PUBLIC &amp; MEMBERS
+        </span>
+        <img src="/images/elks-11oclock-emblem.png" alt="BPOE 11 O'Clock Emblem" width="720" height="720" style="height: 68px; width: 68px; padding: 6px;" />
+      </div>
+    </div>
+
+    <h1 style="font-size: 2.2rem; line-height: 1.15; margin-bottom: 0.5rem;">
+      Your House Is Too Small? We Have a Hall!
+    </h1>
+    <p style="font-size: 1.1rem; color: #3D4B66; margin-bottom: 1.25rem;">
+      Host your wedding reception, bridal/baby shower, birthday, graduation, or corporate gathering in our remodeled <strong>175-seat elevator-accessible Upstairs Hall</strong>.
+    </p>
+
+    <img
+      src={hallPhoto.jpg}
+      alt={hallPhoto.alt}
+      width={hallPhoto.width}
+      height={hallPhoto.height}
+      style="width: 100%; max-height: 290px; object-fit: cover; border-radius: 10px; border: 1px solid #D5DCEB; margin-bottom: 1.25rem;"
+    />
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+      <div style="background: #EFF3FA; padding: 1rem 1.25rem; border-radius: 8px;">
+        <h2 style="font-size: 1.1rem; margin-bottom: 0.45rem;">Included With Your Rental</h2>
+        <ul style="padding-left: 1.15rem; display: grid; gap: 0.3rem; font-size: 0.95rem;">
+          <li>Seating up to 175 guests + dance floor</li>
+          <li>Handicap accessible with indoor elevator</li>
+          <li>On-site paved parking lot</li>
+          <li>Dedicated licensed bar service</li>
+          <li>Outside catering &amp; buffet trays welcome</li>
+        </ul>
+      </div>
+      <div style="background: #FDECEC; border: 1px solid #E5A5A2; padding: 1rem 1.25rem; border-radius: 8px;">
+        <h2 style="font-size: 1.1rem; color: #8C1D18; margin-bottom: 0.45rem;">Elks Members Save Hundreds!</h2>
+        <p style="font-size: 0.95rem;">
+          Elks Lodge #2232 Members receive discounted hall rental rates—plus year-round access to our Members Lounge and community programs. Ask Heidi about membership when booking!
+        </p>
+      </div>
+    </div>
+
+    <div style="background: #1C3F94; color: #FFFFFF; padding: 1.15rem 1.5rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="font-size: 0.85rem; color: #DCE5F7;">Schedule a Tour or Check Open Dates</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF;">Call Heidi: {lodgeConfig.contacts.managerPhoneDisplay}</div>
+      </div>
+      <div style="text-align: right; font-size: 0.95rem; color: #FFFFFF;">
+        {lodgeConfig.contacts.managerEmail}<br />
+        788 Liberty Street, Braintree, MA
+      </div>
+    </div>
+  </div>
+</PrintLayout>

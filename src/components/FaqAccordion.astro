@@ -1,0 +1,25 @@
+---
+import { getFaqs } from '../lib/data';
+
+const faqs = getFaqs();
+---
+<section class="section section--tinted" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Common Questions</span>
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <p>Answers about renting the hall, joining Lodge #2232, paying dues, and our charitable programs.</p>
+    </div>
+
+    <div class="accordion">
+      {faqs.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <div class="accordion-body">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

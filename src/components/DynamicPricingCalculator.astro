@@ -1,0 +1,115 @@
+---
+import { lodgeConfig } from '../config/lodge';
+import { getHallPricingData } from '../lib/data';
+
+const pricing = getHallPricingData();
+const pricingJson = JSON.stringify(pricing);
+---
+<div class="pricing-calc" id="dynamic-pricing">
+  <script type="application/json" id="hall-pricing-config" set:html={pricingJson} />
+
+  <div class="two-col">
+    <div class="card stack-md">
+      <div>
+        <h3 class="card-title">Customize Your Event Estimate</h3>
+        <p class="card-meta">
+          Click an <strong>Open</strong> date on the calendar above or adjust the options below. Rates update automatically based on day demand, season, and guest count.
+        </p>
+      </div>
+
+      <div class="field-group">
+        <label for="calc-event-type">Event Type</label>
+        <select id="calc-event-type" class="field-select">
+          {pricing.eventTypes.map((et) => (
+            <option value={et.id}>{et.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="calc-row">
+        <div class="field-group">
+          <label for="calc-day-tier">Day of Week</label>
+          <select id="calc-day-tier" class="field-select">
+            <option value="weekday">{pricing.dayMultipliers.weekday.label}</option>
+            <option value="weekend" selected>{pricing.dayMultipliers.weekend.label}</option>
+            <option value="saturday">{pricing.dayMultipliers.saturday.label}</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="calc-season-tier">Season</label>
+          <select id="calc-season-tier" class="field-select">
+            <option value="winter">{pricing.seasonMultipliers.winter.label}</option>
+            <option value="standard" selected>{pricing.seasonMultipliers.standard.label}</option>
+            <option value="peak">{pricing.seasonMultipliers.peak.label}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="calc-guest-tier">Estimated Guest Count</label>
+        <select id="calc-guest-tier" class="field-select">
+          {pricing.guestTiers.map((gt) => (
+            <option value={gt.id}>{gt.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <fieldset class="addon-fieldset">
+        <legend>Optional Add-Ons</legend>
+        <div class="addon-list">
+          {pricing.addOns.map((addon) => (
+            <label class="addon-check">
+              <input type="checkbox" class="calc-addon" value={addon.id} />
+              <span>{addon.label} <strong>(+${addon.price})</strong></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card stack-md" aria-live="polite">
+      <div>
+        <span class="card-meta" id="calc-date-badge">No calendar date selected (using dropdowns)</span>
+        <h3 class="card-title" style="margin-block-start: 0.35rem;">Estimated Hall Rental Total</h3>
+      </div>
+
+      <div class="price-compare">
+        <div>
+          <strong>Elks Member Rate ({pricing.memberDiscountPercent}% Off)</strong>
+          <span class="price-big price-big--member" id="calc-member-total">$423</span>
+        </div>
+        <div>
+          <strong>Non-Member Rate</strong>
+          <span class="price-big" id="calc-nonmember-total">$650</span>
+        </div>
+      </div>
+
+      <div class="savings-banner" id="calc-savings-banner">
+        Save <strong>$227</strong> as a Lodge #2232 Member! Even with ${pricing.annualRegularDues}/yr Regular Dues, joining still saves you <strong>$111</strong> on this single rental.
+      </div>
+
+      <div class="stack-sm">
+        <h4>Itemized Breakdown (Non-Member Base)</h4>
+        <dl class="breakdown-list" id="calc-breakdown"></dl>
+      </div>
+
+      <div class="hero-ctas" style="margin-block-start: 0.25rem;">
+        <a
+          id="calc-email-cta"
+          class="btn btn--cta"
+          href={`mailto:${lodgeConfig.contacts.managerEmail}?subject=Dynamic%20Hall%20Rental%20Estimate`}
+        >
+          Email Heidi With This Estimate &rarr;
+        </a>
+        <a class="btn btn--secondary" href="/join/">
+          Join for Member Pricing
+        </a>
+      </div>
+
+      <p class="card-meta">
+        <em>Sandbox Note:</em> Sample dynamic estimates &mdash; final pricing and availability are confirmed by Manager Heidi (<a href={lodgeConfig.contacts.managerPhoneHref}>{lodgeConfig.contacts.managerPhoneDisplay}</a>).
+      </p>
+    </div>
+  </div>
+</div>

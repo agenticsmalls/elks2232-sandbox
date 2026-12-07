@@ -1,0 +1,43 @@
+# Hall Availability Calendar (Privacy-Safe Statuses Only)
+# Statuses: 'available' (default), 'reserved', or 'lodge-event'
+# Never include private event names or internal meeting titles here.
+
+googleCalendarEmbedUrl: ""
+
+months:
+  - id: "2027-01"
+    label: "January 2027"
+    year: 2027
+    monthIndex: 1
+    startDayOffset: 5 # Jan 1, 2027 is Friday (0=Sun..6=Sat)
+    daysInMonth: 31
+    highlights:
+      - { day: 2, status: "lodge-event" }
+      - { day: 5, status: "lodge-event" }
+      - { day: 9, status: "reserved" }
+      - { day: 16, status: "reserved" }
+      - { day: 19, status: "lodge-event" }
+
+  - id: "2027-02"
+    label: "February 2027"
+    year: 2027
+    monthIndex: 2
+    startDayOffset: 1 # Feb 1, 2027 is Monday
+    daysInMonth: 28
+    highlights:
+      - { day: 2, status: "lodge-event" }
+      - { day: 6, status: "reserved" }
+      - { day: 13, status: "lodge-event" }
+      - { day: 16, status: "lodge-event" }
+      - { day: 27, status: "reserved" }
+
+  - id: "2027-03"
+    label: "March 2027"
+    year: 2027
+    monthIndex: 3
+    startDayOffset: 1 # Mar 1, 2027 is Monday
+    daysInMonth: 31
+    highlights:
+      - { day: 2, status: "lodge-event" }
+      - { day: 13, status: "reserved" }
+      - { day: 16, status: "lodge-event" }

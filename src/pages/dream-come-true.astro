@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getProgramsData } from '../lib/data';
+
+const { communitiesServed } = getProgramsData();
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Dream Come True Fund', url: `${lodgeConfig.url}/dream-come-true/` },
+];
+---
+<BaseLayout
+  title="Dream Come True Fund | Weymouth-Braintree Elks Lodge #2232"
+  description="Restricted charitable fund of Weymouth-Braintree Elks Lodge #2232 providing chairlifts, wheelchairs, ramps, medical care, and household relief across 10 South Shore towns."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">Restricted Charitable Fund &bull; Since 2025</span>
+      <h1 id="main-content" tabindex="-1">
+        Weymouth-Braintree Elks #2232 Dream Come True Fund
+      </h1>
+      <p class="hero-lead">
+        Providing confidential financial assistance to individuals and families—including adult children where appropriate—coping with a chronic illness, disability, or serious injury across 10 South Shore communities.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href={lodgeConfig.externalLinks.dctApply} target="_blank" rel="noopener noreferrer">
+          Apply for Assistance (Confidential) &rarr;
+        </a>
+        <a class="btn btn--cta" href={lodgeConfig.externalLinks.dctZeffy} target="_blank" rel="noopener noreferrer">
+          Donate Fee-Free via Zeffy &rarr;
+        </a>
+        <a class="btn btn--secondary" href={lodgeConfig.externalLinks.dctSite} target="_blank" rel="noopener noreferrer">
+          Visit Full Dream Come True Site
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <article class="card">
+        <h2 class="card-title">What the Fund Covers</h2>
+        <ul class="card-list">
+          <li>Chairlifts &amp; stairlifts</li>
+          <li>Wheelchairs &amp; mobility equipment</li>
+          <li>Home wheelchair ramps</li>
+          <li>Specialized medical care &amp; treatment travel</li>
+          <li>Living expenses &amp; loss of income</li>
+          <li>Special experiences for children &amp; families</li>
+          <li>Grief support</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">10 Eligible Communities &amp; Contact</h2>
+        <p>
+          Open to residents (no Elks membership required) of: <strong>{communitiesServed.join(', ')}</strong>.
+        </p>
+        <p>
+          <strong>Committee Chair:</strong> {lodgeConfig.contacts.dctChair}<br />
+          <strong>Email:</strong> <a href={`mailto:${lodgeConfig.contacts.dctEmail}`}>{lodgeConfig.contacts.dctEmail}</a><br />
+          <strong>Phone:</strong> <a href={lodgeConfig.contacts.officePhoneHref}>{lodgeConfig.contacts.officePhoneDisplay}</a>
+        </p>
+        <p>
+          <strong>Checks Payable To:</strong> Weymouth Braintree Elks 2232 Dream Come True Fund, c/o {lodgeConfig.address.full}
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

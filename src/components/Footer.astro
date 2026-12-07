@@ -1,0 +1,83 @@
+---
+import { lodgeConfig } from '../config/lodge';
+
+const currentYear = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="stack-sm">
+        <div class="footer-emblems">
+          <picture class="emblem-clearspace">
+            <source srcset="/images/elks-usa-logo-white.webp" type="image/webp" />
+            <img
+              src="/images/elks-usa-logo-white.png"
+              alt="Elks USA Logo"
+              width="500"
+              height="608"
+              loading="lazy"
+              class="footer-emblem-usa"
+            />
+          </picture>
+          <picture class="emblem-clearspace">
+            <source srcset="/images/elks-11oclock-emblem.webp" type="image/webp" />
+            <img
+              src="/images/elks-11oclock-emblem.png"
+              alt="BPOE 11 O'Clock Emblem"
+              width="720"
+              height="720"
+              loading="lazy"
+              class="footer-emblem-clock"
+            />
+          </picture>
+        </div>
+        <p class="footer-descriptor">Weymouth-Braintree Lodge No. 2232</p>
+        <p>
+          Instituted {lodgeConfig.instituted} &bull; {lodgeConfig.district}
+        </p>
+        <p><strong>Community &bull; Friendship &bull; Charity</strong></p>
+      </div>
+
+      <div>
+        <h3>Lodge &amp; Groups</h3>
+        <ul class="footer-list">
+          <li><a href="/hall-rentals/">Function Hall Rentals</a></li>
+          <li><a href="/veterans/">Veterans Services</a></li>
+          <li><a href="/community/">Community &amp; Youth</a></li>
+          <li><a href="/elks-riders/">Elks Riders #2232</a></li>
+          <li><a href="/dream-come-true/">Dream Come True Fund</a></li>
+          <li><a href="/lounge/">Members Lounge &amp; Kitchen</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Membership &amp; Resources</h3>
+        <ul class="footer-list">
+          <li><a href="/join/">Join Lodge #2232</a></li>
+          <li><a href="/members/">Members-Only Portal</a></li>
+          <li><a href="/members/dues-voucher/">Printable Dues Voucher</a></li>
+          <li><a href="/officers/">Officers &amp; Committee Chairs</a></li>
+          <li><a href="/brand-guide/">Brand &amp; Anti-AI-Slop Kit</a></li>
+          <li><a href={lodgeConfig.externalLinks.facebook} target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
+          <li><a href={lodgeConfig.externalLinks.elksOrgHome} target="_blank" rel="noopener noreferrer">Elks.org Lodge Profile</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Visit &amp; Contact</h3>
+        <ul class="footer-list">
+          <li>{lodgeConfig.address.full}</li>
+          <li>Lodge Office: <a href={lodgeConfig.contacts.officePhoneHref}>{lodgeConfig.contacts.officePhoneDisplay}</a></li>
+          <li>Hall Manager ({lodgeConfig.contacts.managerName}): <a href={lodgeConfig.contacts.managerPhoneHref}>{lodgeConfig.contacts.managerPhoneDisplay}</a></li>
+          <li>Rentals Email: <a href={`mailto:${lodgeConfig.contacts.managerEmail}`}>{lodgeConfig.contacts.managerEmail}</a></li>
+          <li>Secretary ({lodgeConfig.contacts.secretaryName}): <a href={`mailto:${lodgeConfig.contacts.secretaryEmail}`}>{lodgeConfig.contacts.secretaryEmail}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {currentYear} {lodgeConfig.name}. Sandbox Redesign Preview.</span>
+      <span><a href="/llms.txt">AI Info (/llms.txt)</a> &bull; <a href="/sitemap-index.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>

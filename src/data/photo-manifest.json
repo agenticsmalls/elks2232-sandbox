@@ -1,0 +1,142 @@
+{
+  "hall-wedding-1": {
+    "key": "hall-wedding-1",
+    "category": "hall",
+    "webp": "/images/photos/hall-wedding-1.webp",
+    "jpg": "/images/photos/hall-wedding-1.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Upstairs Function Hall at Weymouth-Braintree Elks Lodge 2232 set up for a wedding reception",
+    "sourceFile": "2232_ElksWeddingn.jpg"
+  },
+  "hall-wedding-2": {
+    "key": "hall-wedding-2",
+    "category": "hall",
+    "webp": "/images/photos/hall-wedding-2.webp",
+    "jpg": "/images/photos/hall-wedding-2.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Decorated reception tables and seating inside the Upstairs Rental Hall",
+    "sourceFile": "2232_ElksWedding3_n.jpg"
+  },
+  "hall-wedding-3": {
+    "key": "hall-wedding-3",
+    "category": "hall",
+    "webp": "/images/photos/hall-wedding-3.webp",
+    "jpg": "/images/photos/hall-wedding-3.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Bright remodeled Upstairs Function Hall ready for banquets, showers, and family gatherings",
+    "sourceFile": "2232_ElksWedding_n.jpg"
+  },
+  "hall-wedding-4": {
+    "key": "hall-wedding-4",
+    "category": "hall",
+    "webp": "/images/photos/hall-wedding-4.webp",
+    "jpg": "/images/photos/hall-wedding-4.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Wide view of the 175-seat Upstairs Function Hall at 788 Liberty Street, Braintree",
+    "sourceFile": "2232_ElsWedding43_n.jpg"
+  },
+  "hall-event-1": {
+    "key": "hall-event-1",
+    "category": "hall",
+    "webp": "/images/photos/hall-event-1.webp",
+    "jpg": "/images/photos/hall-event-1.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Upstairs Function Hall arranged for a community banquet and celebration",
+    "sourceFile": "2232_20251012_100812.jpg"
+  },
+  "hall-event-2": {
+    "key": "hall-event-2",
+    "category": "hall",
+    "webp": "/images/photos/hall-event-2.webp",
+    "jpg": "/images/photos/hall-event-2.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Spacious dining tables and clear walkways in the elevator-accessible Upstairs Hall",
+    "sourceFile": "2232_20251012_100856.jpg"
+  },
+  "lounge-dance": {
+    "key": "lounge-dance",
+    "category": "lounge",
+    "webp": "/images/photos/lounge-dance.webp",
+    "jpg": "/images/photos/lounge-dance.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Downstairs Members Lounge dance floor and band entertainment area",
+    "sourceFile": "2232_MembersLoungeDanceFloor.jpg"
+  },
+  "lounge-shuffleboard": {
+    "key": "lounge-shuffleboard",
+    "category": "lounge",
+    "webp": "/images/photos/lounge-shuffleboard.webp",
+    "jpg": "/images/photos/lounge-shuffleboard.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Two full-size shuffleboard tables inside the Lodge 2232 Members Lounge",
+    "sourceFile": "2232_ShuffleboardTables.jpg"
+  },
+  "lounge-pool": {
+    "key": "lounge-pool",
+    "category": "lounge",
+    "webp": "/images/photos/lounge-pool.webp",
+    "jpg": "/images/photos/lounge-pool.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Pool table area in the downstairs Members Lounge",
+    "sourceFile": "2232_PooTablel.jpg"
+  },
+  "lounge-riders-wall": {
+    "key": "lounge-riders-wall",
+    "category": "lounge",
+    "webp": "/images/photos/lounge-riders-wall.webp",
+    "jpg": "/images/photos/lounge-riders-wall.jpg",
+    "width": 750,
+    "height": 1000,
+    "alt": "Weymouth-Braintree Elks Riders tribute wall in the Members Lounge",
+    "sourceFile": "2232_ElkRidersWall.jpg"
+  },
+  "riders-ellie-ride": {
+    "key": "riders-ellie-ride",
+    "category": "riders",
+    "webp": "/images/photos/riders-ellie-ride.webp",
+    "jpg": "/images/photos/riders-ellie-ride.jpg",
+    "width": 1000,
+    "height": 563,
+    "alt": "Weymouth-Braintree Elks Riders 2232 Association charity ride group photo",
+    "sourceFile": "2232_LandscapeEllieRide.png"
+  },
+  "community-arc": {
+    "key": "community-arc",
+    "category": "community",
+    "webp": "/images/photos/community-arc.webp",
+    "jpg": "/images/photos/community-arc.jpg",
+    "width": 1000,
+    "height": 955,
+    "alt": "Weymouth-Braintree Elks Lodge 2232 supporting The Arc of the South Shore",
+    "sourceFile": "2232_ArcofSoShore1of1-2.jpg"
+  },
+  "community-christmas": {
+    "key": "community-christmas",
+    "category": "community",
+    "webp": "/images/photos/community-christmas.webp",
+    "jpg": "/images/photos/community-christmas.jpg",
+    "width": 1000,
+    "height": 750,
+    "alt": "Lodge 2232 Christmas Party Committee volunteers preparing holiday celebrations",
+    "sourceFile": "2232_ChristmaspartyCommittee.jpg"
+  },
+  "community-lodge": {
+    "key": "community-lodge",
+    "category": "community",
+    "webp": "/images/photos/community-lodge.webp",
+    "jpg": "/images/photos/community-lodge.jpg",
+    "width": 1000,
+    "height": 622,
+    "alt": "Weymouth-Braintree Elks Lodge 2232 community gathering and service",
+    "sourceFile": "2232_IMG_8681FireflyUpscaler2xscale.jpg"
+  }
+}

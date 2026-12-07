@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { lodgeConfig } from '../../config/lodge';
+import { getEventsData } from '../../lib/data';
+
+const { newsletterArchive } = getEventsData();
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Members Portal', url: `${lodgeConfig.url}/members/` },
+];
+---
+<BaseLayout
+  title="Members-Only Portal (Sandbox Preview) | Weymouth-Braintree Elks #2232"
+  description="Members-only hub for Weymouth-Braintree Elks Lodge No. 2232: Elkspeak newsletter archive, annual dues links, printable dues voucher, and committee volunteering."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">Members-Only Area &bull; Sandbox</span>
+      <h1 id="main-content" tabindex="-1">Lodge #2232 Members Portal</h1>
+      <p class="hero-lead">
+        Access the *Elkspeak* monthly newsletter archive, annual dues renewal links, printable dues &amp; charity voucher, and committee volunteer contacts.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="member-gate" class="notice-box stack-sm">
+        <h2>Sandbox Member Access Gate</h2>
+        <p>
+          In production, this section sits behind a member login (or Netlify/Cloudflare Access). In this sandbox, enter demo lodge passcode <code>2232</code> or click <strong>Preview Member View</strong> below.
+        </p>
+
+        <form id="member-passcode-form" class="gate-form">
+          <div class="field-group" style="max-inline-size: 16rem;">
+            <label for="member-passcode-input">Demo Passcode (2232)</label>
+            <input id="member-passcode-input" type="password" class="field-input" autocomplete="off" placeholder="2232" />
+          </div>
+          <button type="submit" class="btn btn--primary">Unlock Member View</button>
+          <button id="member-preview-btn" type="button" class="btn btn--secondary">Preview Member View (1-Click)</button>
+        </form>
+        <p id="member-passcode-error" class="card-meta" style="color: var(--accent-cta);" hidden>
+          Incorrect demo passcode. Try <code>2232</code> or click "Preview Member View".
+        </p>
+      </div>
+
+      <div id="member-portal-content" class="stack-md" hidden>
+        <div class="notice-box" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div>
+            <strong>Member Preview Unlocked</strong> &mdash; Welcome, Brother/Sister Elk!
+          </div>
+          <button id="member-lock-btn" type="button" class="btn btn--secondary btn--sm">Lock Preview</button>
+        </div>
+
+        <div class="two-col">
+          <article class="card">
+            <h2 class="card-title">Annual Dues &amp; Printable Voucher</h2>
+            <p>
+              <strong>Online Dues Payment:</strong> Annual dues ({lodgeConfig.dues.regular} Regular / {lodgeConfig.dues.life} Life) must always be paid online through the official <strong>Elks.org</strong> portal.
+            </p>
+            <div class="hero-ctas" style="margin-block-start: 0.5rem;">
+              <a class="btn btn--primary btn--sm" href={lodgeConfig.dues.onlinePayUrl} target="_blank" rel="noopener noreferrer">
+                Pay Dues on Elks.org &rarr;
+              </a>
+              <a class="btn btn--secondary btn--sm" href="/members/dues-voucher/">
+                Print 2026–2027 Mail/Bar Voucher
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">*Elkspeak* Newsletter Archive</h2>
+            {newsletterArchive.map((issue) => (
+              <div class="stack-sm">
+                <p><strong>{issue.issue}</strong></p>
+                <p>{issue.highlights}</p>
+                <p><a class="btn btn--secondary btn--sm" href={issue.ctaUrl}>{issue.ctaLabel}</a></p>
+              </div>
+            ))}
+            <p class="card-meta">Submit newsletter items to <a href={`mailto:${lodgeConfig.contacts.newsletterEmail}`}>{lodgeConfig.contacts.newsletterEmail}</a>.</p>
+          </article>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3 class="card-title">Volunteer on a Committee</h3>
+            <p>Help with Charity Baskets, Senior Grab-n-Go, Dream Come True, Youth Hoop Shoot®, or Veterans events. Contact Secretary {lodgeConfig.contacts.secretaryName} or Exalted Ruler Shaina Barnard.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Marketing &amp; Anti-AI-Slop Kit</h3>
+            <p>Need to make a flyer for a lodge dinner, fundraiser, or funeral home? Use our print-ready templates instead of AI clip-art.</p>
+            <p><a class="btn btn--primary btn--sm" href="/brand-guide/">Open Brand &amp; Flyer Kit &rarr;</a></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

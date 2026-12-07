@@ -1,0 +1,74 @@
+# ==============================================================================
+# DYNAMIC HALL PRICING RULES — Weymouth-Braintree Elks Lodge #2232 (Sandbox)
+# ==============================================================================
+# Manager Heidi & Board of Trustees can adjust any base rate, day-of-week
+# multiplier, seasonal multiplier, bartender tier, or add-on fee below.
+# ==============================================================================
+
+memberDiscountPercent: 35
+annualRegularDues: 116
+
+eventTypes:
+  - id: "standard"
+    label: "Party, Shower, or Family Gathering (4 hrs)"
+    baseRate: 650
+    flatRate: false
+  - id: "wedding"
+    label: "Wedding Reception or Gala (6 hrs)"
+    baseRate: 950
+    flatRate: false
+  - id: "bereavement"
+    label: "Bereavement Collation / Mercy Meal (4 hrs Daytime)"
+    baseRate: 450
+    flatRate: true # Exempt from Saturday/Peak surcharges
+  - id: "corporate"
+    label: "Corporate Meeting / Non-Profit Seminar (4 hrs)"
+    baseRate: 500
+    flatRate: false
+
+dayMultipliers:
+  weekday:
+    label: "Weekday Value (Mon–Thu, -15%)"
+    multiplier: 0.85
+  weekend:
+    label: "Friday or Sunday (Standard)"
+    multiplier: 1.00
+  saturday:
+    label: "Saturday Prime (+15%)"
+    multiplier: 1.15
+
+seasonMultipliers:
+  winter:
+    label: "Winter Saver (Jan–Mar, -10%)"
+    multiplier: 0.90
+  standard:
+    label: "Standard Season (Apr, Jul–Nov)"
+    multiplier: 1.00
+  peak:
+    label: "Peak Season (May, Jun, Dec, +10%)"
+    multiplier: 1.10
+
+guestTiers:
+  - id: "small"
+    label: "Up to 75 guests (1 bartender included)"
+    extraBartenderFee: 0
+  - id: "medium"
+    label: "76–125 guests (2nd bartender recommended, +$100)"
+    extraBartenderFee: 100
+  - id: "large"
+    label: "126–175 guests (2 bartenders required, +$150)"
+    extraBartenderFee: 150
+
+addOns:
+  - id: "extra_hour"
+    label: "Additional Event Hour"
+    price: 125
+  - id: "early_decor"
+    label: "Early Decorating Access (2 hrs prior)"
+    price: 75
+  - id: "coffee_station"
+    label: "Coffee, Tea & Refreshment Station"
+    price: 65
+  - id: "linens"
+    label: "Table Linens Package"
+    price: 120

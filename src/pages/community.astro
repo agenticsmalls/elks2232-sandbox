@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { lodgeConfig } from '../config/lodge';
+import { getProgramsData, getPhotosByCategory } from '../lib/data';
+
+const { communityPrograms, communitiesServed } = getProgramsData();
+const communityPhotos = getPhotosByCategory('community');
+const breadcrumbs = [
+  { name: 'Home', url: `${lodgeConfig.url}/` },
+  { name: 'Community & Youth', url: `${lodgeConfig.url}/community/` },
+];
+---
+<BaseLayout
+  title="Community Charity, Seniors & Youth | Weymouth-Braintree Elks #2232"
+  description="Holiday Charity Baskets, Senior Grab-n-Go, Dream Come True Fund, Hoop Shoot, Scholarships, Free Narcan Training, Wonderfund Toy Drive, and South Shore ARC support."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero" aria-labelledby="main-content">
+    <div class="container">
+      <span class="eyebrow">Elks Care &mdash; Elks Share</span>
+      <h1 id="main-content" tabindex="-1">
+        Giving Back Across 10 South Shore Communities
+      </h1>
+      <p class="hero-lead">
+        From 70+ Holiday Charity Baskets and Senior Grab-n-Go meals to youth scholarships, Free Narcan Training, and The Arc of the South Shore—Lodge #2232 turns member volunteerism into real local impact.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="/join/">Volunteer With Our Lodge</a>
+        <a class="btn btn--cta" href="/dream-come-true/">Dream Come True Fund</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card-grid">
+      {communityPrograms.map((prog) => (
+        <article class="card">
+          <h2 class="card-title">{prog.title}</h2>
+          <p>{prog.summary}</p>
+          {prog.link && (
+            <p><a class="btn btn--secondary btn--sm" href={prog.link}>Learn More &rarr;</a></p>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-header">
+        <h2>Communities We Serve</h2>
+        <p>{communitiesServed.join(' • ')}</p>
+      </div>
+      <PhotoGallery photos={communityPhotos} />
+    </div>
+  </section>
+</BaseLayout>
