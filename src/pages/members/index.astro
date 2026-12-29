@@ -1,9 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { lodgeConfig } from '../../config/lodge';
-import { getEventsData } from '../../lib/data';
+import { getEventsData, getOfficersData } from '../../lib/data';
 
 const { newsletterArchive } = getEventsData();
+const { committees } = getOfficersData();
+
+const categoryOrder = [
+  'Charity, Community & Veterans',
+  'Youth & Family',
+  'Lodge Activities & Social',
+  'Lodge Operations & Governance',
+];
+
+const groupedCommittees = categoryOrder.map((category) => ({
+  category,
+  items: committees.filter((c) => c.category === category),
+}));
 const breadcrumbs = [
   { name: 'Home', url: `${lodgeConfig.url}/` },
   { name: 'Members Portal', url: `${lodgeConfig.url}/members/` },
@@ -82,12 +95,13 @@ const breadcrumbs = [
           </article>
         </div>
 
-        <div class="stack-sm" style="margin-block-start: 1rem;">
+        <div class="stack-md" style="margin-block-start: 1rem;">
           <h2>Get Involved</h2>
           <div class="card-grid">
             <article class="card">
               <h3 class="card-title">Volunteer on a Committee</h3>
-              <p>Help with Charity Baskets, Senior Grab-n-Go, Dream Come True, Youth Hoop Shoot&reg;, Veterans events, or Elks Riders. Contact Secretary {lodgeConfig.contacts.secretaryName} or Exalted Ruler Shaina Barnard.</p>
+              <p>Lodge #2232 has {committees.length} active committees—from Charity, Veterans, and Youth programs to Lounge activities, kitchen nights, and Lodge upkeep.</p>
+              <p><a class="btn btn--secondary btn--sm" href="/officers/#committees">View Committee Chairs &rarr;</a></p>
             </article>
             <article class="card">
               <h3 class="card-title">Lodge Brand &amp; Marketing Kit</h3>
@@ -98,6 +112,28 @@ const breadcrumbs = [
               <h3 class="card-title">Contribute to <em>Elkspeak</em></h3>
               <p>Have committee updates, event recaps, or photos to share with the membership? Email them to <a href={`mailto:${lodgeConfig.contacts.newsletterEmail}`}>{lodgeConfig.contacts.newsletterEmail}</a>.</p>
             </article>
+          </div>
+
+          <div class="stack-sm">
+            <h3>Lodge Committees Always Looking for Volunteers</h3>
+            <p class="card-meta">
+              Please see any Officer, Board Member, or the Exalted Ruler to be put in contact with the Committee Chair if you are interested in any of these.
+            </p>
+            <div class="two-col">
+              {groupedCommittees.map((group) => (
+                <article class="card stack-sm">
+                  <h4 class="card-title">{group.category}</h4>
+                  <ul class="committee-list">
+                    {group.items.map((c) => (
+                      <li>
+                        <strong>{c.link ? <a href={c.link}>{c.committee}</a> : c.committee}</strong>
+                        <span class="committee-summary">{c.schedule}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

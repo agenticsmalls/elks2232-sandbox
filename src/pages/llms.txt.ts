@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { lodgeConfig } from '../config/lodge';
-import { getProgramsData } from '../lib/data';
+import { getProgramsData, getOfficersData } from '../lib/data';
 
 export const GET: APIRoute = () => {
   const { communitiesServed } = getProgramsData();
+  const { committees } = getOfficersData();
   const lines = [
     `# ${lodgeConfig.name}`,
     '',
@@ -17,6 +18,7 @@ export const GET: APIRoute = () => {
     `- Dream Come True Fund (10 South Shore towns): ${lodgeConfig.url}/dream-come-true/`,
     `- Elks Riders 2232 Association: ${lodgeConfig.url}/elks-riders/`,
     `- Members Lounge & Kitchen: ${lodgeConfig.url}/lounge/`,
+    `- Officers, Trustees & Committees: ${lodgeConfig.url}/officers/`,
     `- Join Lodge #2232: ${lodgeConfig.url}/join/`,
     '',
     '## Contacts',
@@ -27,6 +29,9 @@ export const GET: APIRoute = () => {
     `- Dream Come True Fund: ${lodgeConfig.contacts.dctEmail} | ${lodgeConfig.externalLinks.dctSite}`,
     '',
     `## Communities Served: ${communitiesServed.join(', ')}`,
+    '',
+    '## Active Lodge Committees',
+    ...committees.map((c) => `- ${c.committee} (${c.schedule})`),
   ];
 
   return new Response(lines.join('\n'), {

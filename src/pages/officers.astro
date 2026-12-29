@@ -4,6 +4,19 @@ import { lodgeConfig } from '../config/lodge';
 import { getOfficersData } from '../lib/data';
 
 const { officers, trustees, committees } = getOfficersData();
+
+const categoryOrder = [
+  'Charity, Community & Veterans',
+  'Youth & Family',
+  'Lodge Activities & Social',
+  'Lodge Operations & Governance',
+];
+
+const groupedCommittees = categoryOrder.map((category) => ({
+  category,
+  items: committees.filter((c) => c.category === category),
+}));
+
 const breadcrumbs = [
   { name: 'Home', url: `${lodgeConfig.url}/` },
   { name: 'Officers & Chairs', url: `${lodgeConfig.url}/officers/` },
@@ -11,7 +24,7 @@ const breadcrumbs = [
 ---
 <BaseLayout
   title="2026–2027 Officers & Committee Chairs | Weymouth-Braintree Elks #2232"
-  description="Official 2026–2027 Lodge Officers, Board of Trustees, and Committee Chairs for Weymouth-Braintree Elks Lodge No. 2232."
+  description="Official 2026–2027 Lodge Officers, Board of Trustees, and full Committee directory for Weymouth-Braintree Elks Lodge No. 2232."
   breadcrumbs={breadcrumbs}
 >
   <section class="hero" aria-labelledby="main-content">
@@ -19,7 +32,7 @@ const breadcrumbs = [
       <span class="eyebrow">Lodge Leadership</span>
       <h1 id="main-content" tabindex="-1">Officers, Trustees &amp; Committee Chairs</h1>
       <p class="hero-lead">
-        2026–2027 leadership roster for Weymouth-Braintree Lodge No. 2232.
+        2026–2027 leadership roster and full volunteer committee directory for Weymouth-Braintree Lodge No. 2232.
       </p>
     </div>
   </section>
@@ -57,25 +70,66 @@ const breadcrumbs = [
           </div>
         </div>
 
-        <div class="stack-sm">
-          <h2>Key Committee Chairs</h2>
-          <div class="table-wrap">
-            <table>
-              <caption class="visually-hidden">Committee Chairs</caption>
-              <thead><tr><th scope="col">Committee</th><th scope="col">Chair / Contact</th></tr></thead>
-              <tbody>
-                {committees.map((c) => (
-                  <tr><td><strong>{c.committee}</strong></td><td>{c.chair}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <div class="notice-box stack-sm">
+          <h3>Always Looking for New Volunteers!</h3>
+          <p>
+            Our Lodge runs on {committees.length} active committees spanning charity, veterans, youth, social events, and Lodge operations.
+          </p>
+          <p>
+            <a class="btn btn--primary btn--sm" href="#committees">Browse All Committees &darr;</a>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tinted">
+  <section id="committees" class="section section--tinted" aria-labelledby="committees-heading">
+    <div class="container stack-md">
+      <div class="section-header" style="margin-block-end: 0;">
+        <span class="eyebrow">Always Looking for New Volunteers!</span>
+        <h2 id="committees-heading">Committees at Our Lodge</h2>
+        <p>
+          Please see any Officer, Board Member, or the Exalted Ruler to be put in contact with the Committee Chair if you are interested in volunteering.
+        </p>
+      </div>
+
+      {groupedCommittees.map((group) => (
+        <div class="stack-sm">
+          <h3>{group.category}</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">{group.category} committees</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Committee</th>
+                  <th scope="col">Schedule &amp; Focus</th>
+                  <th scope="col">Chair / Contact</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.items.map((c) => (
+                  <tr>
+                    <td>
+                      <strong>
+                        {c.link ? <a href={c.link}>{c.committee}</a> : c.committee}
+                      </strong>
+                    </td>
+                    <td>
+                      <span>{c.schedule}</span>
+                      {c.summary && <span class="committee-summary">{c.summary}</span>}
+                    </td>
+                    <td>{c.chair ?? 'See any Officer or Exalted Ruler'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container two-col">
       <article class="card">
         <h2 class="card-title">Desk of the Secretary</h2>

@@ -30,7 +30,14 @@ function loadYaml<T>(relativePath: string): T {
 
 export interface OfficerEntry { role: string; name: string; }
 export interface TrusteeEntry { term: string; name: string; }
-export interface CommitteeEntry { committee: string; chair: string; }
+export interface CommitteeEntry {
+  committee: string;
+  category: string;
+  schedule: string;
+  chair?: string;
+  summary?: string;
+  link?: string;
+}
 
 export function getOfficersData() {
   return loadYaml<{

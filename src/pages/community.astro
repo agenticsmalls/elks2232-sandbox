@@ -33,16 +33,22 @@ const breadcrumbs = [
   </section>
 
   <section class="section">
-    <div class="container card-grid">
-      {communityPrograms.map((prog) => (
-        <article class="card">
-          <h2 class="card-title">{prog.title}</h2>
-          <p>{prog.summary}</p>
-          {prog.link && (
-            <p><a class="btn btn--secondary btn--sm" href={prog.link}>Learn More &rarr;</a></p>
-          )}
-        </article>
-      ))}
+    <div class="container stack-md">
+      <div class="card-grid">
+        {communityPrograms.map((prog) => (
+          <article class="card">
+            <h2 class="card-title">{prog.title}</h2>
+            <p>{prog.summary}</p>
+            {prog.link && (
+              <p><a class="btn btn--secondary btn--sm" href={prog.link}>Learn More &rarr;</a></p>
+            )}
+          </article>
+        ))}
+      </div>
+      <div class="notice-box" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <p><strong>Looking to lend a hand?</strong> Explore all Lodge #2232 committees—always welcoming new volunteers.</p>
+        <a class="btn btn--primary btn--sm" href="/officers/#committees">View All Lodge Committees &amp; Volunteer Opportunities &rarr;</a>
+      </div>
     </div>
   </section>
 
